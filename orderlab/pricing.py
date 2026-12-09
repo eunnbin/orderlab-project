@@ -1,4 +1,5 @@
 """Level 1-2: 가격 · 수량 계산과 할인 · 배송 규칙."""
+import os
 
 
 def subtotal(unit_price: int, quantity: int) -> int:
