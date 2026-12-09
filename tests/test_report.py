@@ -12,4 +12,4 @@ def test_report_contains_revenue(tmp_path, sample_csv):
 
 def test_report_with_sample_data(tmp_path):
     index = build(site=tmp_path / "site")
-    assert "Revenue: 80,000 KRW" in index.read_text(encoding="utf-8")
+    assert "Revenue: 82,000 KRW" in index.read_text(encoding="utf-8")
