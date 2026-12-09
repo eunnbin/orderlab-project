@@ -21,6 +21,10 @@ def create_app() -> FastAPI:
         store[order_id] = subtotal(data.price, data.quantity)
         return {"id": order_id, "subtotal": store[order_id]}
 
+    @app.get("/orders")
+    def list_orders():
+        return [{"id": oid, "subtotal": value} for oid, value in store.items()]
+
     @app.get("/orders/{order_id}")
     def get_order(order_id: int):
         if order_id not in store:

@@ -46,6 +46,19 @@ def test_state_is_isolated_between_apps():
     assert second.get("/orders/1").status_code == 404
 
 
+def test_list_orders_empty(client):
+    response = client.get("/orders")
+    assert response.status_code == 200
+    assert response.json() == []
+
+
+def test_list_orders(client, created_order):
+    client.post("/orders", json={"price": 500, "quantity": 3})
+    response = client.get("/orders")
+    assert response.status_code == 200
+    assert response.json() == [created_order, {"id": 2, "subtotal": 1500}]
+
+
 def test_zero_price_allowed(client):
     response = client.post("/orders", json={"price": 0, "quantity": 1})
     assert response.status_code == 201
