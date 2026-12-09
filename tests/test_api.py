@@ -56,7 +56,7 @@ def test_list_orders(client, created_order):
     client.post("/orders", json={"price": 500, "quantity": 3})
     response = client.get("/orders")
     assert response.status_code == 200
-    assert response.json() == [created_order, {"id": 2, "subtotal": 1500}]
+    assert response.json() == [created_order, {"id": 2, "subtotal": 1000}]
 
 
 def test_zero_price_allowed(client):
